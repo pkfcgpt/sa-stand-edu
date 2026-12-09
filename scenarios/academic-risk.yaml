@@ -1,0 +1,22 @@
+# Заготовка сценария «Раннее выявление академического риска» (EDU-09…EDU-12).
+# Образец полностью описанного сценария — scenarios/_sample.yaml.
+scenario: academic-risk
+title: Раннее выявление академического риска
+feature_flag: FEATURE_ACADEMIC_RISK        # off | pilot | on
+entity: risk_flag
+# TODO(OM3-DEV): допишите состояния своего сценария (всего 2–3).
+# Подсказка: FLAGGED → TUTOR_REVIEW → CONFIRMED | DISMISSED
+states: [FLAGGED, TUTOR_REVIEW]
+initial: FLAGGED
+actions:
+  take_for_review:                         # готовое действие: не переименовывайте его
+    from: [FLAGGED]
+    to: TUTOR_REVIEW
+    roles: [tutor]
+    calls: attendance.load                # обращение к внешней системе
+    on_fail: FLAGGED               # если она недоступна — остаёмся в этом состоянии
+  # TODO(OM3-DEV): добавьте остальные действия. Для одного из них укажите
+  # guard: имя своего правила из app/rules.py
+audit: [take_for_review]
+# TODO(OM3-SEC): допишите в список audit события, которые должны попадать в журнал,
+# в том числе access_denied.

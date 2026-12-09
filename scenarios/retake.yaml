@@ -1,0 +1,22 @@
+# Заготовка сценария «Управление пересдачами заданий» (EDU-05…EDU-08).
+# Образец полностью описанного сценария — scenarios/_sample.yaml.
+scenario: retake
+title: Управление пересдачами заданий
+feature_flag: FEATURE_RETAKE        # off | pilot | on
+entity: retake
+# TODO(OM3-DEV): допишите состояния своего сценария (всего 2–3).
+# Подсказка: REQUESTED → OPENED | MANUAL_REVIEW | REJECTED → SUBMITTED | EXPIRED
+states: [REQUESTED, OPENED]
+initial: REQUESTED
+actions:
+  open:                         # готовое действие: не переименовывайте его
+    from: [REQUESTED]
+    to: OPENED
+    roles: [teacher, system]
+    calls: gradebook.check                # обращение к внешней системе
+    on_fail: REQUESTED               # если она недоступна — остаёмся в этом состоянии
+  # TODO(OM3-DEV): добавьте остальные действия. Для одного из них укажите
+  # guard: имя своего правила из app/rules.py
+audit: [open]
+# TODO(OM3-SEC): допишите в список audit события, которые должны попадать в журнал,
+# в том числе access_denied.

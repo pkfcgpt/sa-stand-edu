@@ -1,0 +1,22 @@
+# Заготовка сценария «AI-тьютор по учебному курсу» (EDU-01…EDU-04).
+# Образец полностью описанного сценария — scenarios/_sample.yaml.
+scenario: ai-tutor
+title: AI-тьютор по учебному курсу
+feature_flag: FEATURE_AI_TUTOR        # off | pilot | on
+entity: question
+# TODO(OM3-DEV): допишите состояния своего сценария (всего 2–3).
+# Подсказка: ASKED → ANSWERED | BLOCKED_GRADED | ESCALATED
+states: [ASKED, ANSWERED]
+initial: ASKED
+actions:
+  answer:                         # готовое действие: не переименовывайте его
+    from: [ASKED]
+    to: ANSWERED
+    roles: [owner]
+    calls: materials.search                # обращение к внешней системе
+    on_fail: ASKED               # если она недоступна — остаёмся в этом состоянии
+  # TODO(OM3-DEV): добавьте остальные действия. Для одного из них укажите
+  # guard: имя своего правила из app/rules.py
+audit: [answer]
+# TODO(OM3-SEC): допишите в список audit события, которые должны попадать в журнал,
+# в том числе access_denied.
