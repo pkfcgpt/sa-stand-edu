@@ -1,0 +1,149 @@
+{
+  "domain": {
+    "name": "Учебная платформа",
+    "title": "образовательная платформа: курсы, задания, оценки",
+    "partner": "учебные сервисы (база материалов, журнал оценок, посещаемость)",
+    "service_roles": [
+      "teacher",
+      "assistant",
+      "tutor",
+      "admin"
+    ]
+  },
+  "users": [
+    {
+      "login": "student_a",
+      "name": "Алиса — студент, участник пилота",
+      "roles": [
+        "student"
+      ],
+      "pilot": true
+    },
+    {
+      "login": "student_b",
+      "name": "Булат — студент",
+      "roles": [
+        "student"
+      ],
+      "pilot": false
+    },
+    {
+      "login": "teacher",
+      "name": "Тимур — преподаватель",
+      "roles": [
+        "teacher"
+      ],
+      "pilot": false
+    },
+    {
+      "login": "assistant",
+      "name": "Ася — ассистент",
+      "roles": [
+        "assistant"
+      ],
+      "pilot": false
+    },
+    {
+      "login": "tutor",
+      "name": "Тамара — тьютор",
+      "roles": [
+        "tutor"
+      ],
+      "pilot": false
+    },
+    {
+      "login": "admin",
+      "name": "Аркадий — администратор курса",
+      "roles": [
+        "admin"
+      ],
+      "pilot": false
+    },
+    {
+      "login": "system",
+      "name": "Система",
+      "roles": [
+        "system"
+      ],
+      "pilot": false
+    }
+  ],
+  "items": [
+    {
+      "id": "SAMPLE-1",
+      "scenario": "sample-request",
+      "owner": "student_a",
+      "title": "Образец: заявка на справку (в пилоте)",
+      "state": "NEW",
+      "pilot": true,
+      "used": 0,
+      "limit": 1
+    },
+    {
+      "id": "SAMPLE-2",
+      "scenario": "sample-request",
+      "owner": "student_b",
+      "title": "Образец: заявка на справку (не в пилоте)",
+      "state": "NEW",
+      "pilot": false,
+      "used": 0,
+      "limit": 1
+    },
+    {
+      "id": "Q-101",
+      "scenario": "ai-tutor",
+      "owner": "student_a",
+      "title": "Вопрос по теме «Нормальные формы» (обычная практика)",
+      "state": "ASKED",
+      "pilot": true,
+      "graded": false
+    },
+    {
+      "id": "Q-102",
+      "scenario": "ai-tutor",
+      "owner": "student_b",
+      "title": "Вопрос по заданию №3 (оцениваемое, дедлайн завтра)",
+      "state": "ASKED",
+      "pilot": false,
+      "graded": true
+    },
+    {
+      "id": "RT-201",
+      "scenario": "retake",
+      "owner": "student_a",
+      "title": "Пересдача задания №2: использована 1 попытка из 2",
+      "state": "REQUESTED",
+      "pilot": true,
+      "attempts": 1,
+      "limit": 2
+    },
+    {
+      "id": "RT-202",
+      "scenario": "retake",
+      "owner": "student_b",
+      "title": "Пересдача задания №2: использованы 2 попытки из 2",
+      "state": "REQUESTED",
+      "pilot": false,
+      "attempts": 2,
+      "limit": 2
+    },
+    {
+      "id": "RF-301",
+      "scenario": "academic-risk",
+      "owner": "student_a",
+      "title": "Сигнал риска: три пропуска и просроченный дедлайн",
+      "state": "FLAGGED",
+      "pilot": true,
+      "absences": 3
+    },
+    {
+      "id": "RF-302",
+      "scenario": "academic-risk",
+      "owner": "student_b",
+      "title": "Сигнал риска: низкая активность в LMS, работает по вечерам",
+      "state": "FLAGGED",
+      "pilot": false,
+      "absences": 0
+    }
+  ]
+}
